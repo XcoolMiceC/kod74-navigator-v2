@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050608">
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      try {
+        if (localStorage.getItem('kod74-theme') === 'light') r.classList.add('theme-light');
+        if (localStorage.getItem('kod74-reading-mode') === '1') r.dataset.readingMode = 'on';
+        var sz = localStorage.getItem('kod74-reading-size');
+        if (['100', '150', '200'].indexOf(sz) !== -1) r.dataset.readingSize = sz;
+        if (localStorage.getItem('kod74-reading-contrast') === 'dark') r.dataset.readingContrast = 'dark';
+      } catch (e) {}
+    })();
+  </script>
+  <title>КОД 74: Киберщит Южного Урала — Карточная стратегическая игра</title>
+  <meta name="description" content="Интерактивная карточная стратегия КОД 74: Киберщит Южного Урала — 6 ролей команды, карта 8 локаций Челябинской области, комбинации 4 мастей и 52 карты культурного кода.">
+  <link rel="icon" href="./static/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="./static/css/tokens.css?v=3">
+  <link rel="stylesheet" href="./static/css/style.css?v=3">
+  <link rel="stylesheet" href="./static/css/home.css?v=3">
+  <link rel="stylesheet" href="./static/css/pages.css?v=3">
+  <link rel="stylesheet" href="./static/css/accessibility.css?v=3">
+</head>
+<body class="js">
+  <a class="skip-link" href="#play">Перейти к игровому столу</a>
+
+  <!-- ============ SPATIAL 3-ZONE HEADER ============ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#hero">
+        <span class="logo__badge"><img src="./static/assets/favicon.svg" alt="" width="32" height="32"></span>
+        <span class="logo__text">
+          <span class="logo__name">КОД 74</span>
+          <span class="logo__sub">[ КИБЕРЩИТ ЮЖНОГО УРАЛА ]</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Навигация по игре">
+        <a href="#play">Играть</a>
+        <a href="#rules">Правила и комбо</a>
+        <a href="#cards">Колода 52</a>
+        <a class="nav__cta" href="#play">Начать партию ↓</a>
+      </nav>
+
+      <div class="header__actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" title="Светлая/тёмная тема">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <span class="visually-hidden">Переключить тему</span>
+        </button>
+        <button id="readingToggle" class="icon-btn" type="button" aria-pressed="false" aria-controls="readingSettings" title="Версия для слабовидящих">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          <span class="visually-hidden">Версия для слабовидящих</span>
+        </button>
+        <a class="btn btn--primary header__cta" href="#play">
+          <span class="btn__roll"><span>Начать партию ↓</span><span aria-hidden="true">Начать партию ↓</span></span>
+        </a>
+        <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Меню">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="container reading-settings" id="readingSettings" role="group" aria-label="Настройки версии для слабовидящих" hidden>
+      <label for="readingSize">Размер текста</label>
+      <select class="select" id="readingSize">
+        <option value="100">100%</option>
+        <option value="150" selected>150%</option>
+        <option value="200">200%</option>
+      </select>
+      <label for="readingContrast">Цветовая схема</label>
+      <select class="select" id="readingContrast">
+        <option value="light">Светлая</option>
+        <option value="dark">Тёмная</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============ 1. MINIMALIST SPATIAL HERO ============ -->
+    <section class="hx-hero" id="hero" aria-label="Главный экран игры КОД 74">
+      <canvas class="hx-shader" data-hx-shader aria-hidden="true"></canvas>
+
+      <div class="container hx-hero__stage">
+        <div class="hx-hero__center">
+          <p class="overline hx-hero__eyebrow" data-hero-anim>Карточная стратегия · Челябинская область · 6 раундов</p>
+          <h1 class="hx-hero__title" data-hero-anim>
+            КОД 74.
+            <em class="serif-accent">Киберщит Южного Урала.</em>
+          </h1>
+          <p class="hx-hero__sub" data-hero-anim>
+            Защитите 8 локаций Южного Урала от кибератак: выберите роль специалиста, собирайте комбинации четырёх мастей и открывайте культурный код региона.
+          </p>
+          <div class="hx-hero__actions" data-hero-anim>
+            <a class="btn btn--primary" href="#play">
+              <span class="btn__roll"><span>Играть сейчас ↓</span><span aria-hidden="true">Играть сейчас ↓</span></span>
+            </a>
+            <a class="hx-link-minimal" href="#rules">Правила и комбинации <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- Три плавающие карты игры по периметру сцены -->
+        <div class="hx-orbit" aria-label="Ключевые карты игры КОД 74">
+          <a class="hx-orb hx-orb--tl" href="#play" data-depth="18" aria-label="Карта Защита: Двойные стены Аркаима (2FA)">
+            <span class="hx-orb__float">
+              <img src="./static/assets/cards/def-arkaim-2fa.jpg" width="308" height="365" fetchpriority="high" decoding="async" alt="Карта Защита: Двойные стены Аркаима (2FA)">
+              <span class="hx-orb__tag" aria-hidden="true">Играть ↗</span>
+            </span>
+          </a>
+
+          <a class="hx-orb hx-orb--mr" href="#play" data-depth="-24" aria-label="Карта Угроза: Опасный QR на Кировке">
+            <span class="hx-orb__float">
+              <img src="./static/assets/cards/thr-kirovka-qr.jpg" width="304" height="366" loading="eager" decoding="async" alt="Карта Угроза: Опасный QR на Кировке">
+              <span class="hx-orb__tag" aria-hidden="true">Угрозы ↗</span>
+            </span>
+          </a>
+
+          <a class="hx-orb hx-orb--bl" href="#cards" data-depth="14" aria-label="Карта Культурный код: Малахитовые копи Кыштыма">
+            <span class="hx-orb__float">
+              <img src="./static/assets/cards/code-kyshtym-malachite.jpg" width="307" height="365" loading="eager" decoding="async" alt="Карта Культурный код: Малахитовые копи Кыштыма">
+              <span class="hx-orb__tag" aria-hidden="true">Колода 52 ↗</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="hx-hero__foot">
+          <span class="hx-status">
+            <span class="hx-status__dot" aria-hidden="true"></span>
+            6 ролей · 8 локаций · 4 масти · 52 карты
+          </span>
+          <span class="mono-tag">Игровой стол онлайн</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIAMOND MARQUEE ============ -->
+    <div class="diamond-bar" aria-label="Карты и механики игры КОД 74">
+      <div class="diamond-track">
+        <div class="diamond-group">
+          <a class="diamond-item" href="#play"><span>Двойные стены Аркаима · 2FA</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play"><span>Броня Танкограда · Обновления</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play"><span>Златоустовская сталь · Пароли</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play"><span>Маршрут Таганая · Домены</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play"><span>Опасный QR на Кировке</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play"><span>Трещина в форме Касли</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+        </div>
+        <div class="diamond-group" aria-hidden="true">
+          <a class="diamond-item" href="#play" tabindex="-1"><span>Двойные стены Аркаима · 2FA</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play" tabindex="-1"><span>Броня Танкограда · Обновления</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play" tabindex="-1"><span>Златоустовская сталь · Пароли</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play" tabindex="-1"><span>Маршрут Таганая · Домены</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play" tabindex="-1"><span>Опасный QR на Кировке</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+          <a class="diamond-item" href="#play" tabindex="-1"><span>Трещина в форме Касли</span><span class="diamond-sep" aria-hidden="true">✦</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 2. ИГРОВОЙ СТОЛ «КОД 74» (#play) ============ -->
+    <section class="section editorial-sheet" id="play" aria-labelledby="play-title">
+      <div class="container">
+        <div class="section__head section__head--split">
+          <div>
+            <p class="overline">Игровой стол · Онлайн-партия</p>
+            <h2 id="play-title">Операция <em class="serif-accent">«Киберщит 74»</em></h2>
+          </div>
+          <span class="mono-tag">[ 8 УГРОЗ · 6 РАУНДОВ В ПАРТИИ ]</span>
+        </div>
+
+        <div id="gameApp"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. КОМПАКТНЫЕ ПРАВИЛА И КОМБИНАЦИИ (#rules) ============ -->
+    <section class="section" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="section__head section__head--split">
+          <div>
+            <p class="overline">Механика игры</p>
+            <h2 id="rules-title">Как работают <em class="serif-accent">сочетания карт</em></h2>
+          </div>
+          <a class="btn btn--secondary" href="#play">Вернуться за стол ↑</a>
+        </div>
+
+        <div class="rules-split">
+          <figure class="rules-board" data-lightbox-src="./static/assets/cards/board-map-74.jpg" data-lightbox-cap="Игровое поле «КОД 74: Киберщит Южного Урала» — 8 связанных узлов и две командные шкалы">
+            <img src="./static/assets/cards/board-map-74.jpg" width="577" height="380" loading="lazy" decoding="async" alt="Игровое поле КОД 74: карта 8 локаций Челябинской области">
+            <figcaption>[ НАЖМИТЕ, ЧТОБЫ УВЕЛИЧИТЬ ИГРОВОЕ ПОЛЕ · 8 УЗЛОВ ]</figcaption>
+          </figure>
+
+          <div>
+            <p style="color:var(--text-2);margin-bottom:18px">
+              В каждом раунде команда отвечает на угрозу набором до <strong>3 карт</strong>. Сумма базовых весов (1–4) усиливается одним наибольшим бонусом сочетания. Три сильные карты без связи дают <code>4 + 4 + 4 = 12</code>, а три скромные карты разных мастей в «Комплексной защите» — <code>1 + 2 + 2 + 8 = 13</code>. При этом минимум одна карта должна подходить по функции к природе угрозы (например, бэкап восстанавливает данные, но не останавливает DDoS).
+            </p>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Набор</th>
+                    <th>Условие</th>
+                    <th>Бонус</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>Обычный набор</b></td>
+                    <td>Карты без специального сочетания</td>
+                    <td><code>+0</code></td>
+                  </tr>
+                  <tr>
+                    <td><b>Связка</b></td>
+                    <td>2 карты одной масти с дополняющими функциями</td>
+                    <td><b style="color:var(--primary)">+3</b></td>
+                  </tr>
+                  <tr>
+                    <td><b>Комплексная защита</b></td>
+                    <td>3 карты разных мастей, закрывающие угрозу</td>
+                    <td><b style="color:var(--success)">+8</b></td>
+                  </tr>
+                  <tr>
+                    <td><b>Культурная серия</b></td>
+                    <td>Карты, объединённые общей исторической серией</td>
+                    <td><b style="color:var(--suit-history)">+10* (+2 код)</b></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. ГАЛЕРЕЯ КАРТ И КОЛОДА 52 СЮЖЕТОВ (#cards) ============ -->
+    <section class="section" id="cards" style="padding-top:0" aria-labelledby="cards-title">
+      <div class="container">
+        <div class="section__head section__head--split">
+          <div>
+            <p class="overline">Визуальный прототип</p>
+            <h2 id="cards-title">Иллюстрированные <em class="serif-accent">карты колоды</em></h2>
+          </div>
+          <span class="mono-tag">[ НАЖМИТЕ НА КАРТУ ДЛЯ УВЕЛИЧЕНИЯ ]</span>
+        </div>
+
+        <div class="art-gallery" style="margin-bottom: clamp(48px, 6vw, 80px)">
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/def-arkaim-2fa.jpg" data-lightbox-cap="Защита · Двойные стены Аркаима (2FA)">
+            <img src="./static/assets/cards/def-arkaim-2fa.jpg" width="308" height="365" loading="lazy" alt="Защита: Двойные стены Аркаима">
+            <figcaption><span>Защита · 2FA</span><b>Двойные стены Аркаима</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/sol-tankograd-patch.jpg" data-lightbox-cap="Решение · Броня Танкограда (обновления ПО)">
+            <img src="./static/assets/cards/sol-tankograd-patch.jpg" width="307" height="365" loading="lazy" alt="Решение: Броня Танкограда">
+            <figcaption><span>Решение · Патчи</span><b>Броня Танкограда</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/def-zlatoust-pass.jpg" data-lightbox-cap="Защита · Златоустовская сталь (надёжный пароль)">
+            <img src="./static/assets/cards/def-zlatoust-pass.jpg" width="307" height="365" loading="lazy" alt="Защита: Златоустовская сталь">
+            <figcaption><span>Защита · Пароль</span><b>Златоустовская сталь</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/sol-taganay-route.jpg" data-lightbox-cap="Решение · Маршрут Таганая (проверка доменов)">
+            <img src="./static/assets/cards/sol-taganay-route.jpg" width="308" height="365" loading="lazy" alt="Решение: Маршрут Таганая">
+            <figcaption><span>Решение · Домены</span><b>Маршрут Таганая</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/def-ural-av.jpg" data-lightbox-cap="Защита · Щит Южного Урала (антивирус)">
+            <img src="./static/assets/cards/def-ural-av.jpg" width="307" height="365" loading="lazy" alt="Защита: Щит Южного Урала">
+            <figcaption><span>Защита · Антивирус</span><b>Щит Южного Урала</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/code-kyshtym-malachite.jpg" data-lightbox-cap="Культурный код · Малахитовые копи Кыштыма">
+            <img src="./static/assets/cards/code-kyshtym-malachite.jpg" width="307" height="365" loading="lazy" alt="Культурный код: Малахитовые копи Кыштыма">
+            <figcaption><span>Культурный код</span><b>Малахитовые копи Кыштыма</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/thr-meteorite-ddos.jpg" data-lightbox-cap="Угроза · Атака Челябинского метеорита (DDoS)">
+            <img src="./static/assets/cards/thr-meteorite-ddos.jpg" width="304" height="366" loading="lazy" alt="Угроза: Атака Челябинского метеорита">
+            <figcaption><span>Угроза · DDoS</span><b>Атака Челябинского метеорита</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/thr-kirovka-qr.jpg" data-lightbox-cap="Угроза · Опасный QR на Кировке (Quishing)">
+            <img src="./static/assets/cards/thr-kirovka-qr.jpg" width="304" height="366" loading="lazy" alt="Угроза: Опасный QR на Кировке">
+            <figcaption><span>Угроза · Фишинг</span><b>Опасный QR на Кировке</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/thr-arkaim-gates.jpg" data-lightbox-cap="Угроза · Открытые ворота Аркаима (слабый пароль, 2FA выкл.)">
+            <img src="./static/assets/cards/thr-arkaim-gates.jpg" width="304" height="366" loading="lazy" alt="Угроза: Открытые ворота Аркаима">
+            <figcaption><span>Угроза · Доступ</span><b>Открытые ворота Аркаима</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/thr-taganay-fake.jpg" data-lightbox-cap="Угроза · Фальшивый приют Таганая (мошеннический сайт)">
+            <img src="./static/assets/cards/thr-taganay-fake.jpg" width="304" height="366" loading="lazy" alt="Угроза: Фальшивый приют Таганая">
+            <figcaption><span>Угроза · Фейк-сайт</span><b>Фальшивый приют Таганая</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/thr-zlatoust-mail.jpg" data-lightbox-cap="Угроза · Письмо от Музея Златоуста (таргетированный фишинг)">
+            <img src="./static/assets/cards/thr-zlatoust-mail.jpg" width="304" height="366" loading="lazy" alt="Угроза: Письмо от Музея Златоуста">
+            <figcaption><span>Угроза · Письмо</span><b>Письмо от Музея Златоуста</b></figcaption>
+          </figure>
+          <figure class="art-card" data-lightbox-src="./static/assets/cards/thr-kasli-supply.jpg" data-lightbox-cap="Угроза · Трещина в форме Касли (компрометация поставок ПО)">
+            <img src="./static/assets/cards/thr-kasli-supply.jpg" width="304" height="366" loading="lazy" alt="Угроза: Трещина в форме Касли">
+            <figcaption><span>Угроза · Supply Chain</span><b>Трещина в форме Касли</b></figcaption>
+          </figure>
+        </div>
+
+        <div class="section__head section__head--split">
+          <div>
+            <p class="overline">База колоды · 4 масти × 13 карт</p>
+            <h2>Все 52 карты <em class="serif-accent">культурного кода</em></h2>
+          </div>
+          <span class="mono-tag" id="catalogCount">Показано кандидатов: 52 из 52</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-bar__row">
+            <div class="chips" role="group" aria-label="Фильтр по масти">
+              <button class="chip chip--active" type="button" data-filter-suit="all" aria-pressed="true">Все 52</button>
+              <button class="chip" type="button" data-filter-suit="history" aria-pressed="false">История и цивилизация (13)</button>
+              <button class="chip" type="button" data-filter-suit="industry" aria-pressed="false">Индустрия и технологии (13)</button>
+              <button class="chip" type="button" data-filter-suit="culture" aria-pressed="false">Культура и наследие (13)</button>
+              <button class="chip" type="button" data-filter-suit="nature" aria-pressed="false">Природа и стихия (13)</button>
+            </div>
+            <input class="input filter-search" id="catalogSearch" type="search" placeholder="Поиск по колоде (Аркаим, Тургояк, Аносов)...">
+          </div>
+          <div class="filter-bar__row">
+            <div class="chips" id="seriesFilterBar" role="group" aria-label="Фильтр по культурной серии"></div>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ФУТЕР С МОНУМЕНТАЛЬНЫМ WORDMARK ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div>
+          <div class="footer__brand">
+            <span class="logo__badge"><img src="./static/assets/favicon.svg" alt="" width="32" height="32"></span>
+            <div>
+              <h3>КОД 74: Киберщит Южного Урала</h3>
+              <span class="mono-tag">КАРТОЧНАЯ СТРАТЕГИЯ · 4 МАСТИ</span>
+            </div>
+          </div>
+          <p class="footer__desc">Интерактивная карточная игра по кибербезопасности и культурному коду Челябинской области: 6 ролей, карта 8 локаций и колода из 52 историко-культурных сюжетов.</p>
+        </div>
+
+        <div>
+          <h3>Навигация</h3>
+          <ul class="footer__links">
+            <li><a href="#play">Игровой стол</a></li>
+            <li><a href="#rules">Правила и сочетания карт</a></li>
+            <li><a href="#cards">Галерея и колода 52 карт</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Исходные листы настольной игры</h3>
+          <ul class="footer__links">
+            <li><a href="#" data-lightbox-src="./static/assets/sheets/sheet-board-roles.jpg" data-lightbox-cap="Полный лист: игровое поле и 6 ролей команды">Лист: Поле и 6 ролей ↗</a></li>
+            <li><a href="#" data-lightbox-src="./static/assets/sheets/sheet-defenses.jpg" data-lightbox-cap="Полный лист: карточки защиты, решений и культурного кода">Лист: Защита и решения ↗</a></li>
+            <li><a href="#" data-lightbox-src="./static/assets/sheets/sheet-threats.jpg" data-lightbox-cap="Полный лист: карточки угроз">Лист: Угрозы ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__meta">
+        <span>© КОД 74: КИБЕРЩИТ ЮЖНОГО УРАЛА</span>
+        <span>6 РОЛЕЙ · 8 ЛОКАЦИЙ · 52 КАРТЫ</span>
+      </div>
+    </div>
+    <span class="footer__wordmark" aria-hidden="true">КОД 74 · ИГРА</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Просмотр карты">
+    <button class="lightbox__close" type="button" aria-label="Закрыть просмотр">×</button>
+    <div class="lightbox__dialog">
+      <img class="lightbox__img" src="" alt="">
+      <div class="lightbox__cap"></div>
+    </div>
+  </div>
+
+  <script src="./static/vendor/motion.min.js" defer></script>
+  <script src="./static/vendor/anime.umd.min.js" defer></script>
+  <script src="./static/js/shader.js" defer></script>
+  <script src="./static/js/data-catalog.js" defer></script>
+  <script src="./static/js/ui.js" defer></script>
+  <script src="./static/js/game.js" defer></script>
+  <script src="./static/js/deck.js" defer></script>
+</body>
+</html>

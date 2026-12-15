@@ -1,0 +1,878 @@
+/* ============================================================
+   ПРАВОВОЙ НАВИГАТОР · КОД 74 — СТИЛИ ВНУТРЕННИХ СТРАНИЦ (pages.css)
+   Игровая студия (/game/), Сборник правовых кейсов + Диагностика (/cases/),
+   Колода 52 карт (/deck/), О проекте и правилах (/about/).
+   ============================================================ */
+
+/* ---------- 1. ИГРОВАЯ СТУДИЯ «КОД 74» (/game/) ---------- */
+.game-shell {
+  padding-block: clamp(28px, 4vw, 48px) clamp(56px, 7vw, 96px);
+}
+
+.game-hud {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: clamp(16px, 2.2vw, 22px);
+  border-radius: 24px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-1);
+  margin-bottom: 24px;
+}
+@media (min-width: 980px) {
+  .game-hud {
+    grid-template-columns: 1.2fr 1fr 1fr auto;
+    align-items: center;
+  }
+}
+
+.hud-role {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hud-role__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.hud-role__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+}
+.hud-role__desc {
+  font-size: 13px;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.hud-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.hud-scale__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.hud-scale__head b {
+  font-size: 14px;
+  color: var(--text-1);
+}
+.scale-pips {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+.scale-pip {
+  height: 10px;
+  border-radius: 4px;
+  background: var(--bg-2);
+  border: 1px solid var(--hairline);
+  transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.scale-pip--cyber.is-filled {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+.scale-pip--culture.is-filled {
+  background: var(--suit-history);
+  border-color: var(--suit-history);
+  box-shadow: 0 0 10px rgba(245, 196, 81, 0.35);
+}
+
+.hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+}
+@media (min-width: 980px) {
+  .hud-actions { justify-content: flex-end; }
+}
+
+/* Выбор роли до старта или при смене */
+.role-picker {
+  margin-bottom: 28px;
+}
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 640px) { .role-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .role-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.role-card {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-1);
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur), transform var(--dur) var(--ease), background var(--dur);
+}
+.role-card:hover {
+  border-color: var(--hairline-strong);
+  transform: translateY(-2px);
+}
+.role-card.is-selected {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--bg-1));
+}
+.role-card img {
+  width: 74px;
+  height: 98px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong);
+}
+.role-card__title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.role-card__ability {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+/* Двухколоночная арена раунда */
+.game-arena {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 1040px) {
+  .game-arena { grid-template-columns: 0.92fr 1.08fr; gap: 28px; }
+}
+
+.game-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Интерактивная SVG-карта 8 узлов Челябинской области */
+.map-panel {
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-1);
+}
+.map-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ural-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  background: radial-gradient(ellipse 75% 75% at 50% 48%, rgba(56, 189, 248, 0.12), rgba(5, 6, 8, 0.85));
+  border: 1px solid var(--hairline);
+}
+.theme-light .ural-map {
+  background: radial-gradient(ellipse 75% 75% at 50% 48%, rgba(3, 105, 161, 0.10), #EAF0F5);
+}
+.map-edge {
+  stroke: rgba(125, 211, 252, 0.30);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.theme-light .map-edge { stroke: rgba(3, 105, 161, 0.34); }
+.map-node rect {
+  fill: #0B0F17;
+  stroke: rgba(245, 245, 242, 0.25);
+  stroke-width: 1.4;
+  transition: stroke 0.3s, fill 0.3s;
+}
+.theme-light .map-node rect {
+  fill: #FFFFFF;
+  stroke: rgba(9, 11, 14, 0.24);
+}
+.map-node text {
+  fill: #F5F5F2;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.theme-light .map-node text { fill: #090B0E; }
+.map-node.is-target rect {
+  stroke: var(--threat-coral);
+  stroke-width: 2.4;
+  fill: rgba(248, 113, 113, 0.18);
+}
+.map-node.is-defended rect {
+  stroke: var(--success);
+  stroke-width: 2;
+}
+.map-pip { fill: transparent; stroke: rgba(245, 245, 242, 0.45); stroke-width: 1; }
+.theme-light .map-pip { stroke: rgba(9, 11, 14, 0.45); }
+.map-pip.is-ok { fill: var(--success); stroke: var(--success); }
+.map-pip.is-bad { fill: var(--threat-coral); stroke: var(--threat-coral); }
+
+/* Активная карточка Угрозы */
+.threat-panel {
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--threat-coral) 38%, var(--hairline));
+  background: var(--bg-1);
+  overflow: hidden;
+}
+.threat-panel__art {
+  position: relative;
+  aspect-ratio: 16 / 8.5;
+  background: #0B0D12;
+  overflow: hidden;
+}
+.threat-panel__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.threat-panel__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 6, 8, 0.20) 0%, rgba(5, 6, 8, 0.88) 100%);
+}
+.threat-panel__art-meta {
+  position: absolute;
+  inset: 14px 16px auto 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.threat-panel__art-meta .badge {
+  background: rgba(5, 6, 8, 0.84);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #F5F5F2;
+  border-color: rgba(245, 245, 242, 0.22);
+}
+.threat-panel__art-meta .badge--danger {
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #FCA5A5;
+}
+.threat-panel__art-title {
+  position: absolute;
+  inset: auto 16px 14px 16px;
+  color: #F5F5F2;
+}
+.threat-panel__art-title h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 26px);
+  color: #F5F5F2;
+}
+
+.threat-panel__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.event-banner {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--warning) 42%, transparent);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+  font-size: 13.5px;
+  color: var(--text-1);
+}
+.event-banner b { color: var(--warning); }
+
+.threat-reqs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-block {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-2);
+}
+.quiz-block__q {
+  font-weight: 700;
+  font-size: 14.5px;
+  margin-bottom: 12px;
+}
+.quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quiz-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-1);
+  color: var(--text-1);
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color var(--dur), background var(--dur);
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+.quiz-opt__key {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.quiz-opt.is-correct {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 14%, var(--bg-1));
+}
+.quiz-opt.is-wrong {
+  border-color: var(--threat-coral);
+  background: color-mix(in srgb, var(--threat-coral) 14%, var(--bg-1));
+}
+.quiz-feedback {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* Правая колонка: Сборка комбинации 3 карт + Рука */
+.combo-panel {
+  padding: 20px;
+  border-radius: 24px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.combo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-2);
+  border: 1px solid var(--hairline);
+}
+.combo-bar__power {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+.combo-bar__formula {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+}
+.combo-warning {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--warning) 48%, transparent);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+  color: var(--text-1);
+  font-size: 13px;
+}
+
+.hand-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 600px) {
+  .hand-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.play-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 18px;
+  border: 1px solid var(--hairline-strong);
+  border-top: 3px solid var(--card-suit-color, var(--primary));
+  background: var(--bg-0);
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease), border-color var(--dur), box-shadow var(--dur);
+}
+.play-card:hover { transform: translateY(-3px); border-color: var(--card-suit-color, var(--primary)); }
+.play-card.is-selected {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg-1));
+  box-shadow: 0 0 0 1px var(--primary), 0 16px 32px -16px rgba(56, 189, 248, 0.45);
+  transform: translateY(-3px);
+}
+.play-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.play-card__suit {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--card-suit-color, var(--primary));
+}
+.play-card__weight {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  border: 1px solid var(--hairline-strong);
+}
+.play-card__title {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.play-card__action {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.42;
+}
+.play-card__foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.combo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+/* Разбор раунда (Решение + Правовой навигатор + Культурный код) */
+.debrief-panel {
+  margin-top: 24px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 26px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-1);
+}
+.debrief-panel--win { border-color: color-mix(in srgb, var(--success) 55%, var(--hairline)); }
+.debrief-panel--fail { border-color: color-mix(in srgb, var(--threat-coral) 55%, var(--hairline)); }
+
+.debrief-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-block: 18px 22px;
+}
+@media (min-width: 860px) {
+  .debrief-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.debrief-box {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-0);
+}
+.debrief-box h4 {
+  font-size: 13px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.debrief-box p { font-size: 14px; color: var(--text-2); margin-bottom: 10px; }
+.debrief-box p:last-child { margin-bottom: 0; }
+
+/* ---------- 2. СБОРНИК ПРАВОВЫХ КЕЙСОВ + ДИАГНОСТИКА (/cases/) ---------- */
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-1);
+  margin-bottom: 28px;
+}
+.filter-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.filter-search { max-width: 340px; }
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 960px) {
+  .cases-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.case-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.case-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.case-card__title {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 22px);
+}
+.case-card__scenario {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.case-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.case-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-0);
+  color: var(--text-1);
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color var(--dur), background var(--dur);
+}
+.case-choice:hover { border-color: var(--primary); }
+.case-choice.is-safe {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, var(--bg-0));
+}
+.case-choice.is-risky {
+  border-color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 12%, var(--bg-0));
+}
+.case-choice.is-illegal {
+  border-color: var(--threat-coral);
+  background: color-mix(in srgb, var(--threat-coral) 12%, var(--bg-0));
+}
+
+.case-verdict {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.legal-box {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--hairline));
+  background: var(--bg-0);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.legal-box__age {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--warning);
+}
+.law-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.law-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-1);
+  border: 1px solid var(--hairline);
+  font-size: 13.5px;
+}
+.law-item b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--primary);
+  margin-bottom: 3px;
+}
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.steps-list li {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+.steps-list b {
+  font-family: var(--font-mono);
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+/* Диагностика (#diagnostic) */
+.diag-box {
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 26px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-1);
+}
+.diag-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.diag-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.diag-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.35s var(--ease);
+}
+.diag-axes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-block: 18px;
+}
+@media (min-width: 720px) { .diag-axes { grid-template-columns: repeat(3, 1fr); } }
+.diag-axis {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-0);
+}
+.diag-axis b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+/* ---------- 3. КОЛОДА 52 КАРТ И ГАЛЕРЕЯ (/deck/) ---------- */
+.art-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+.art-card {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--bg-1);
+  cursor: zoom-in;
+  transition: transform var(--dur) var(--ease), border-color var(--dur);
+}
+.art-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+.art-card img { width: 100%; display: block; aspect-ratio: 4 / 4.8; object-fit: cover; }
+.art-card figcaption {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.art-card figcaption span { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); text-transform: uppercase; }
+.art-card figcaption b { font-family: var(--font-display); font-size: 13.5px; line-height: 1.25; }
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 700px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1120px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 3px solid var(--suit-accent, var(--primary));
+}
+.cat-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.cat-card__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--suit-accent, var(--primary));
+}
+.cat-card__fact {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.56;
+}
+.cat-card__sources {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 12.5px;
+}
+
+/* ---------- 4. ТАБЛИЦЫ И О ПРОЕКТЕ (/about/) ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-1);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.table th, .table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+.table th {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  background: var(--bg-2);
+}
+.table tr:last-child td { border-bottom: none; }
+
+.sources-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 760px) { .sources-list { grid-template-columns: repeat(2, 1fr); } }
+.source-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-1);
+  color: var(--text-1);
+  font-size: 14px;
+}
+.source-link:hover { border-color: var(--primary); color: var(--primary); }
+
+.helpline-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 760px) { .helpline-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Одностраничный сплит правил для чистой игровой версии */
+.rules-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 4vw, 44px);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .rules-split { grid-template-columns: 0.92fr 1.08fr; }
+}
+.rules-board {
+  margin: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-1);
+  cursor: zoom-in;
+}
+.rules-board img {
+  width: 100%;
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+.rules-board:hover img { transform: scale(1.03); }
+.rules-board figcaption {
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--text-3);
+  border-top: 1px solid var(--hairline);
+}

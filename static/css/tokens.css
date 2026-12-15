@@ -1,0 +1,184 @@
+/* ============================================================
+   ПРАВОВОЙ НАВИГАТОР · КОД 74: КИБЕРЩИТ ЮЖНОГО УРАЛА
+   Дизайн-токены в эстетике Redesign 2 (Spatial Editorial Studio):
+   Pitch Obsidian (#050608), Warm Alabaster (#F5F5F2),
+   Arctic Cyan (#38BDF8), акценты четырёх мастей и Swiss Gallery Paper.
+   ============================================================ */
+
+:root {
+  /* ---- Поверхности: Pitch Obsidian ---- */
+  --bg-0: #050608;
+  --bg-1: #0C0E13;
+  --bg-2: #14171F;
+  --bg-elevated: #1A1E28;
+  --surface-glass: rgba(12, 14, 19, 0.80);
+  --surface-glass-strong: rgba(10, 12, 16, 0.94);
+
+  /* ---- Акценты: Arctic Ice & Platinum ---- */
+  --primary: #38BDF8;
+  --primary-hover: #7DD3FC;
+  --primary-deep: #0369A1;
+  --accent-chrome: #F5F5F2;
+  --accent-ink: #050608;
+
+  /* ---- Акценты четырёх мастей КОД 74 и угроз ---- */
+  --suit-history: #F5C451;
+  --suit-industry: #38BDF8;
+  --suit-culture: #34D399;
+  --suit-nature: #A78BFA;
+  --threat-coral: #F87171;
+
+  /* ---- Текст (WCAG AA+) ---- */
+  --text-1: #F5F5F2;
+  --text-2: #9CA3AF;
+  --text-3: #646D7A;
+
+  /* ---- Семантика ---- */
+  --success: #34D399;
+  --warning: #FBBF24;
+  --error: #F87171;
+
+  /* ---- Контрастный editorial-лист ---- */
+  --sheet-bg: #F3F3EE;
+  --sheet-card: #FFFFFF;
+  --sheet-ink: #090B0E;
+  --sheet-muted: #525965;
+  --sheet-hairline: rgba(9, 11, 14, 0.12);
+
+  /* ---- Градиенты и hairline-сетки ---- */
+  --hairline: rgba(245, 245, 242, 0.10);
+  --hairline-strong: rgba(245, 245, 242, 0.22);
+  --glow-hero:
+    radial-gradient(ellipse 65% 48% at 72% 18%, rgba(56, 189, 248, 0.12), transparent 64%),
+    radial-gradient(ellipse 52% 42% at 15% 88%, rgba(14, 165, 233, 0.08), transparent 62%);
+
+  /* ---- Типографика ---- */
+  --font-display: 'Unbounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-text: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-h1: clamp(32px, 5vw, 62px);
+  --fs-h2: clamp(24px, 3.4vw, 42px);
+  --fs-h3: clamp(17px, 2vw, 22px);
+  --fs-lead: clamp(15.5px, 1.35vw, 18.5px);
+  --fs-body: 16px;
+  --fs-small: 13px;
+  --fs-overline: 11.5px;
+  --fs-stat: clamp(36px, 4.8vw, 62px);
+
+  --lh-tight: 1.06;
+  --lh-heading: 1.16;
+  --lh-body: 1.62;
+
+  /* ---- Отступы ---- */
+  --sp-4: 4px; --sp-8: 8px; --sp-12: 12px; --sp-16: 16px; --sp-20: 20px;
+  --sp-24: 24px; --sp-32: 32px; --sp-40: 40px; --sp-48: 48px; --sp-64: 64px;
+  --sp-80: 80px; --sp-96: 96px;
+
+  /* ---- Сетка и радиусы ---- */
+  --container: 1320px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --radius-sm: 10px;
+  --radius-btn: 12px;
+  --radius-card: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---- Тени ---- */
+  --shadow-1: 0 20px 56px rgba(0, 0, 0, 0.56);
+  --shadow-card: 0 18px 44px -18px rgba(0, 0, 0, 0.65);
+
+  /* ---- Взаимодействие ---- */
+  --tap: 44px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 240ms;
+  --dur-slow: 520ms;
+  color-scheme: dark;
+}
+
+/* ==================== СВЕТЛАЯ ТЕМА (Swiss Gallery Paper) ==================== */
+.theme-light {
+  --bg-0: #F4F4F0;
+  --bg-1: #FFFFFF;
+  --bg-2: #EAEAE4;
+  --bg-elevated: #E2E2DA;
+  --surface-glass: rgba(244, 244, 240, 0.86);
+  --surface-glass-strong: rgba(255, 255, 255, 0.96);
+
+  --primary: #0369A1;
+  --primary-hover: #075985;
+  --accent-chrome: #090B0E;
+  --accent-ink: #F5F5F2;
+
+  --suit-history: #B45309;
+  --suit-industry: #0369A1;
+  --suit-culture: #047857;
+  --suit-nature: #6D28D9;
+  --threat-coral: #DC2626;
+
+  --text-1: #090B0E;
+  --text-2: #4B525E;
+  --text-3: #6C7482;
+
+  --success: #0F9D6D;
+  --warning: #B45309;
+  --error: #DC2626;
+
+  --sheet-bg: #0B0D11;
+  --sheet-card: #12151C;
+  --sheet-ink: #F5F5F2;
+  --sheet-muted: #9CA3AF;
+  --sheet-hairline: rgba(245, 245, 242, 0.12);
+
+  --hairline: rgba(9, 11, 14, 0.11);
+  --hairline-strong: rgba(9, 11, 14, 0.22);
+  --glow-hero:
+    radial-gradient(ellipse 65% 48% at 72% 18%, rgba(3, 105, 161, 0.08), transparent 64%),
+    radial-gradient(ellipse 52% 42% at 15% 88%, rgba(2, 132, 199, 0.06), transparent 62%);
+
+  --shadow-1: 0 18px 44px rgba(9, 11, 14, 0.10);
+  --shadow-card: 0 14px 36px -14px rgba(9, 11, 14, 0.10);
+  color-scheme: light;
+}
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+  font-size: 1.16em;
+  line-height: 0.96;
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

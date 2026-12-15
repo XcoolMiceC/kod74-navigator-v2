@@ -1,0 +1,553 @@
+/* ============================================================
+   ПРАВОВОЙ НАВИГАТОР · КОД 74 — ГЛАВНАЯ СТРАНИЦА (home.css)
+   1-в-1 ритм Redesign 2:
+   Minimalist Full-Viewport Spatial Hero (#hero) + 3 плавающих карты +
+   Diamond Marquee + Scroll Manifesto + Воздушный Editorial Directory
+   ============================================================ */
+
+/* ---------- 1. Минималистичный пространственный Hero (#hero) ---------- */
+.hx-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+  min-height: calc(100svh - 68px);
+  display: flex;
+  flex-direction: column;
+}
+
+.hx-shader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+
+.hx-hero__stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin-inline: auto;
+  padding: clamp(32px, 5vh, 56px) var(--gutter) clamp(20px, 3vh, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.hx-hero__center {
+  position: relative;
+  z-index: 3;
+  margin-block: auto;
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.2vh, 24px);
+}
+
+.hx-hero__eyebrow {
+  margin: 0;
+  letter-spacing: 0.13em;
+}
+
+.hx-hero__title {
+  margin: 0;
+  font-size: clamp(34px, 5.6vw, 78px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+.hx-hero__title .serif-accent {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.22em;
+  font-weight: 600;
+}
+
+.hx-hero__sub {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--text-2);
+  font-size: clamp(15px, 1.2vw, 17.5px);
+  line-height: 1.62;
+}
+
+.hx-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 26px;
+  margin-top: 6px;
+}
+
+.hx-link-minimal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  color: var(--text-1);
+  font-size: 14.5px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--hairline-strong);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), gap var(--dur) var(--ease);
+}
+.hx-link-minimal:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  gap: 12px;
+}
+
+/* ---------- 2. Три чистых карточных спутника по периметру (.hx-orbit) ---------- */
+.hx-orbit {
+  position: static;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+  z-index: 2;
+}
+
+.hx-orb {
+  position: relative;
+  display: block;
+  width: clamp(86px, 25vw, 118px);
+  aspect-ratio: 4 / 4.7;
+  color: #F5F5F2;
+  will-change: transform;
+}
+
+.hx-orb__float {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 26px 56px -20px rgba(0, 0, 0, 0.74);
+  background: var(--bg-2);
+  transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.theme-light .hx-orb__float {
+  box-shadow: 0 22px 44px -18px rgba(9, 11, 14, 0.22);
+}
+
+.hx-orb__float img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease), filter 0.45s var(--ease);
+}
+
+.hx-orb:is(:hover, :focus-visible) .hx-orb__float {
+  border-color: var(--primary);
+  box-shadow: 0 30px 64px -22px rgba(0, 0, 0, 0.85), 0 0 28px rgba(56, 189, 248, 0.24);
+}
+.hx-orb:is(:hover, :focus-visible) img {
+  transform: scale(1.05);
+}
+
+.hx-orb__tag {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 6, 8, 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 245, 242, 0.22);
+  color: #F5F5F2;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.hx-orb:is(:hover, :focus-visible) .hx-orb__tag {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 639px) {
+  .hx-orb__tag { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .hx-hero { min-height: auto; }
+  .hx-hero__stage { padding-block: clamp(40px, 7vh, 68px) 24px; gap: 34px; }
+  .hx-orb { transform: none !important; }
+}
+
+/* Десктопная орбита с гарантированным воздушным зазором (0 пересечений на 1024-1440px) */
+@media (min-width: 1024px) {
+  .hx-hero__center { max-width: 550px; }
+  .hx-hero__title { font-size: clamp(38px, 4.7vw, 58px); }
+
+  .hx-orbit {
+    position: absolute;
+    inset: 0;
+    margin-top: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .hx-orb {
+    position: absolute;
+    pointer-events: auto;
+  }
+
+  .hx-orb--tl {
+    top: clamp(32px, 5.5vh, 66px);
+    left: clamp(20px, 2.5vw, 48px);
+    width: clamp(128px, 11.8vw, 178px);
+    aspect-ratio: 4 / 4.75;
+  }
+  .hx-orb--mr {
+    top: 49%;
+    right: clamp(20px, 2.5vw, 48px);
+    width: clamp(138px, 12.8vw, 196px);
+    aspect-ratio: 4 / 4.8;
+    margin-top: clamp(-126px, -10.5vw, -88px);
+  }
+  .hx-orb--bl {
+    bottom: clamp(66px, 9.5vh, 98px);
+    left: clamp(42px, 5.4vw, 116px);
+    width: clamp(104px, 8.8vw, 136px);
+    aspect-ratio: 4 / 4.7;
+  }
+}
+
+@media (min-width: 1240px) {
+  .hx-hero__center { max-width: 670px; }
+  .hx-hero__title { font-size: clamp(52px, 5.5vw, 78px); }
+}
+
+/* ---------- 3. Тихая нижняя строка координат ---------- */
+.hx-hero__foot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.hx-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.hx-status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 12px var(--success);
+}
+
+/* ---------- 4. Editorial Diamond Marquee ---------- */
+.diamond-bar {
+  border-bottom: 1px solid var(--hairline);
+  background: var(--bg-0);
+  padding-block: 18px;
+  overflow: hidden;
+}
+.diamond-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: diamond-scroll 42s linear infinite;
+}
+.diamond-bar:hover .diamond-track { animation-play-state: paused; }
+.diamond-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-shrink: 0;
+}
+.diamond-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(21px, 2.3vw, 28px);
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+  transition: color var(--dur);
+}
+.diamond-item:hover { color: var(--primary); }
+.diamond-sep {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--primary);
+  opacity: 0.8;
+}
+@keyframes diamond-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 14px)); }
+}
+
+/* ---------- 5. Editorial-лист + Scroll Manifesto ---------- */
+.editorial-sheet {
+  position: relative;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  margin-top: -2px;
+  background: var(--bg-1);
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.story-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  margin-bottom: clamp(44px, 6vw, 72px);
+}
+@media (min-width: 900px) {
+  .story-split { grid-template-columns: 0.96fr 1.04fr; }
+}
+
+.story-photo {
+  margin: 0;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-2);
+  cursor: zoom-in;
+}
+.story-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10.6;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease);
+}
+.story-photo:hover img { transform: scale(1.03); }
+.story-photo figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 6, 8, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 245, 242, 0.16);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #F5F5F2;
+  letter-spacing: 0.05em;
+}
+
+.manifesto-text {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 2.5vw, 33px);
+  line-height: 1.34;
+  letter-spacing: -0.025em;
+  color: var(--text-1);
+  margin: 0 0 var(--sp-24);
+}
+.sw-word { transition: opacity 0.15s linear; }
+.manifesto-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- 6. Воздушный Editorial Directory + Живой предпросмотр (#sections) ---------- */
+.ed-index {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .ed-index { grid-template-columns: 1.18fr 0.82fr; }
+}
+
+.ed-index__list {
+  border-top: 1px solid var(--hairline-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-index__row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding-block: clamp(18px, 2.1vw, 24px);
+  padding-inline: 6px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-1);
+  transition: padding-inline 0.3s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.ed-index__row:is(:hover, :focus-visible, .is-active) {
+  padding-inline: 14px;
+  border-bottom-color: var(--hairline-strong);
+  color: var(--text-1);
+}
+
+.ed-index__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+  transition: color 0.25s var(--ease);
+}
+.ed-index__row:is(:hover, :focus-visible, .is-active) .ed-index__num {
+  color: var(--primary);
+}
+.ed-index__name {
+  font-family: var(--font-display);
+  font-size: clamp(16.5px, 1.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+.ed-index__row--accent .ed-index__name { color: var(--primary); }
+
+.ed-index__meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+@media (max-width: 539px) {
+  .ed-index__row { grid-template-columns: 34px 1fr auto; }
+  .ed-index__meta { display: none; }
+}
+
+.ed-index__arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--hairline);
+  color: var(--text-2);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.ed-index__row:is(:hover, :focus-visible, .is-active) .ed-index__arrow {
+  background: var(--accent-chrome);
+  color: var(--accent-ink);
+  border-color: var(--accent-chrome);
+  transform: translate(2px, -2px);
+}
+
+.ed-index__preview { display: none; }
+@media (min-width: 960px) {
+  .ed-index__preview {
+    display: block;
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.ed-index__frame {
+  position: relative;
+  aspect-ratio: 4 / 3.2;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-1);
+  box-shadow: var(--shadow-card);
+}
+.ed-index__shot {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.48s var(--ease);
+}
+.ed-index__shot.is-active { opacity: 1; z-index: 2; }
+.ed-index__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ed-index__shot figcaption {
+  position: absolute;
+  inset: auto 14px 14px 14px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(5, 6, 8, 0.80);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 245, 242, 0.16);
+  color: #F5F5F2;
+  font-size: 13px;
+  line-height: 1.42;
+}
+
+/* ---------- 7. Трио ключевых фишек на главной ---------- */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 860px) {
+  .highlights-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.highlight-card__formula {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--hairline);
+  color: var(--primary);
+}
+.highlight-card p { color: var(--text-2); margin: 0; font-size: 14.5px; }
+.highlight-card__foot { margin-top: auto; padding-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-orb, .hx-orb__float, .ed-index__shot { transition: none; }
+  .diamond-track, .wall-cta__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .diamond-group[aria-hidden="true"] { display: none; }
+  .hx-shader { display: none; }
+  .sw-word { opacity: 1 !important; }
+  html { scroll-behavior: auto; }
+}
